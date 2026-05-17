@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noa Batista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F9F8F6;
+    --white: #FFFFFF;
+    --ink: #18181B;
+    --mid: #52525B;
+    --soft: #A1A1AA;
+    --line: #E4E4E7;
+    --accent: #7C3D12;
+    --accent-mid: #B45309;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 60px;
+    background: rgba(249,248,246,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    min-height: 100vh;
+    padding-top: 60px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 5rem 5rem 6rem;
+    animation: up 0.8s ease both;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    margin-bottom: 1.75rem;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 6vw, 6.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .hero-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-meta span { font-size: 0.88rem; color: var(--mid); }
+
+  .hero-meta a {
+    font-size: 0.88rem;
+    color: var(--accent-mid);
+    text-decoration: none;
+  }
+
+  .hero-meta a:hover { text-decoration: underline; }
+
+  .hero-bio {
+    font-size: 0.95rem;
+    color: var(--mid);
+    max-width: 440px;
+    margin-bottom: 3rem;
+    line-height: 1.85;
+  }
+
+  .cta-row { display: flex; gap: 0.75rem; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.5rem;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.15s;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .btn-dark { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .btn-dark:hover { background: #333; border-color: #333; }
+  .btn-ghost { background: transparent; color: var(--mid); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* Hero image */
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: #E8E5DF;
+    animation: fade 1s ease both;
+  }
+
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E8E5DF;
+    color: var(--soft);
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 0;
+  }
+
+  .hero-right img { position: relative; z-index: 1; }
+
+  /* CONTENT */
+  .content { max-width: 760px; margin: 0 auto; padding: 0 2rem; }
+
+  .section {
+    padding: 7rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  h2 em { font-style: italic; }
+
+  /* ABOUT */
+  .about-body p {
+    font-size: 1rem;
+    color: var(--mid);
+    margin-bottom: 1.25rem;
+    line-height: 1.9;
+  }
+
+  .about-img-wrap {
+    margin: 3rem 0;
+    background: #E8E5DF;
+    min-height: 200px;
+    position: relative;
+  }
+
+  .about-img-wrap img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-img-wrap .img-placeholder {
+    height: 340px;
+    position: relative;
+    z-index: 0;
+  }
+
+  /* RESEARCH */
+  .paper {
+    margin-top: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .paper-type {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 0.75rem;
+  }
+
+  .paper h3 {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 1rem;
+  }
+
+  .paper p {
+    font-size: 0.93rem;
+    color: var(--mid);
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  .paper a {
+    font-size: 0.78rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent-mid);
+    text-decoration: none;
+  }
+
+  .paper a:hover { text-decoration: underline; }
+
+  /* KATARA */
+  .katara-intro {
+    font-size: 1rem;
+    color: var(--mid);
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 3rem 0 2.5rem;
+  }
+
+  .photo-cell {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #E8E5DF;
+    position: relative;
+  }
+
+  .photo-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .photo-cell:hover img { transform: scale(1.04); }
+
+  .photo-cell .img-placeholder {
+    height: 100%;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    font-size: 0.85rem;
+  }
+
+  .sign-off {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--mid);
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer p { font-size: 0.8rem; color: var(--soft); letter-spacing: 0.05em; }
+  footer a { color: var(--mid); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @keyframes up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @media (max-width: 860px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1.25rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 4rem 1.75rem 3rem; order: 2; }
+    .hero-right { height: 55vw; order: 1; }
+    .section { padding: 5rem 0; }
+    .photo-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Noa Batista</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#katara">Katara</a></li>
+    <li><a href="https://drive.google.com/file/d/1fnHEeaoLfsaPTcUSKGyQw0SW0ryZttvp/view?usp=sharing" target="_blank">CV</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <p class="eyebrow">Florida State University</p>
+    <h1>Noa<br><em>Batista</em></h1>
+    <div class="hero-meta">
+      <span>Economics &amp; Political Science</span>
+      <a href="mailto:nb23bg@fsu.edu">nb23bg@fsu.edu</a>
+    </div>
+    <p class="hero-bio">
+      Undergraduate researcher at FSU with interests in political economy, game theory, and behavioral economics. Aspiring professor, inspired by the remarkable educators who have shaped my path.
+    </p>
+    <div class="cta-row">
+      <a href="https://drive.google.com/file/d/1fnHEeaoLfsaPTcUSKGyQw0SW0ryZttvp/view?usp=sharing" target="_blank" class="btn btn-dark">View CV</a>
+      <a href="#research" class="btn btn-ghost">Research →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="img-placeholder">Photo</div>
+    <img
+      src="https://noabatista.pagy.site/_next/image?url=https%3A%2F%2Fmedia.pagy.co%2F0e63f917.webp&w=3600&q=75"
+      alt="Noa Batista"
+      loading="eager"
+    >
+  </div>
+</div>
+
+<div class="content">
+
+  <section class="section" id="about">
+    <p class="section-tag">About</p>
+    <h2>Background &amp;<br><em>Curriculum Vitae</em></h2>
+
+    <div class="about-img-wrap">
+      <div class="img-placeholder">Photo</div>
+      <img
+        src="https://noabatista.pagy.site/_next/image?url=https%3A%2F%2Fmedia.pagy.co%2F930c60e6.webp&w=3600&q=75"
+        alt="Noa Batista"
+        loading="lazy"
+      >
+    </div>
+
+    <div class="about-body">
+      <p>I am currently an undergraduate student at Florida State University studying Political Science and Economics with a minor in Mathematics.</p>
+      <p>I am interested in topics like political economy, game theory, and behavioral economics. I am incredibly lucky and inspired by the amazing educators in my life to pursue professorship in the future.</p>
+      <a
+        href="https://drive.google.com/file/d/1fnHEeaoLfsaPTcUSKGyQw0SW0ryZttvp/view?usp=sharing"
+        target="_blank"
+        class="btn btn-dark"
+        style="margin-top: 1.25rem;"
+      >Download CV</a>
+    </div>
+  </section>
+
+  <section class="section" id="research">
+    <p class="section-tag">Research</p>
+    <h2>Work in<br><em>Progress</em></h2>
+    <div class="paper">
+      <p class="paper-type">Preregistered Report · Florida State University · 2026</p>
+      <h3>"Relationship Quality and Affective Polarization"</h3>
+      <p>Employs experimental survey design to examine how recalled interpersonal interactions condition levels of affective polarization across partisan lines.</p>
+      <a href="https://drive.google.com/file/d/1K6L_0x59PtgC10rBi1LRjVyhyeXFopww/view?usp=sharing" target="_blank">Read preregistered report →</a>
+    </div>
+  </section>
+
+  <section class="section" id="katara">
+    <p class="section-tag">Research Assistant</p>
+    <h2>Meet<br><em>Katara</em></h2>
+    <p class="katara-intro">Katara is my research assistant, currently studying Sleeping and Food Sciences with minors in Napping and Snacks at Florida State University. She loves branching out and studying new things — including the structural integrity of leather couches commonly found in off-campus housing.</p>
+    <p class="katara-intro">When Katara isn't assisting with research, she is typically snuggling, napping, or simply enjoying her best life.</p>
+
+    <div class="photo-grid">
+      <div class="photo-cell">
+        <div class="img-placeholder">Katara</div>
+        <img src="https://noabatista.pagy.site/_next/image?url=https%3A%2F%2Fmedia.pagy.co%2F5def53a9.webp&w=3600&q=75" alt="Katara" loading="lazy">
+      </div>
+      <div class="photo-cell">
+        <div class="img-placeholder">Katara</div>
+        <img src="https://noabatista.pagy.site/_next/image?url=https%3A%2F%2Fmedia.pagy.co%2Fb1a66d3d.webp&w=3600&q=75" alt="Katara hard at work" loading="lazy">
+      </div>
+      <div class="photo-cell">
+        <div class="img-placeholder">Katara</div>
+        <img src="https://noabatista.pagy.site/_next/image?url=https%3A%2F%2Fmedia.pagy.co%2F9da06e52.webp&w=3600&q=75" alt="Katara resting" loading="lazy">
+      </div>
+    </div>
+
+    <p class="sign-off">Thank you for visiting — Katara &amp; Noa</p>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 Noa Batista &nbsp;·&nbsp; Florida State University &nbsp;·&nbsp; <a href="mailto:nb23bg@fsu.edu">nb23bg@fsu.edu</a></p>
+</footer>
+
+</body>
+</html>
